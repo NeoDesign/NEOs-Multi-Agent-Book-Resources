@@ -1,0 +1,106 @@
+permission_preflight:
+  metadata:
+    name: ""
+    version: "1.0"
+    owner: ""
+    created_at: "" # ISO 8601 timestamp, for example 2026-01-31T22:00:00Z
+
+  source:
+    provider: ""
+    resource: ""
+    permissions:
+      read: false
+      clone: false
+      modify: false
+
+  processing:
+    local_analysis: false
+    local_editing: false
+    secrets_allowed: false
+    personal_data_allowed: false
+
+  external_network:
+    allowed_domains: []
+    allowed_urls: []
+    confidential_uploads_allowed: false
+
+  destination:
+    provider: ""
+    resource: ""
+    visibility: ""
+    branch: ""
+    create_resource: false
+    publish_content: false
+    update_content: false
+    force_push: false
+    delete_resource: false
+    modify_permissions: false
+
+  authentication:
+    required: true
+    method: ""
+    verified: false
+    valid_for_planned_run: false
+
+  trust:
+    host_identity_verified: false
+    certificate_chain_verified: false
+    verification_notes: ""
+
+  action_approval:
+    external_writes_approved: false
+    resource_creation_approved: false
+    publication_approved: false
+    approval_scope: ""
+
+  content_policy:
+    secret_scan_required: true
+    personal_data_review_required: true
+    internal_information_review_required: true
+    license_review_required: true
+    attribution_required: true
+
+  execution_path:
+    primary: ""
+    primary_verified: false
+    fallback_paths: []
+    unverified_fallbacks_allowed: false
+
+  allowed_actions:
+    read: []
+    write: []
+    publish: []
+
+  prohibited_actions:
+    - force_push
+    - delete_resource
+    - delete_branch
+    - modify_permissions
+    - expand_scope_without_approval
+
+  stop_conditions:
+    - target_mismatch
+    - visibility_mismatch
+    - authentication_missing_or_expired
+    - authorization_missing
+    - unknown_security_prompt
+    - unverified_fallback_required
+    - confidential_content_detected
+    - personal_data_detected
+    - credentials_detected
+    - destructive_action_required
+    - execution_scope_unclear
+
+  escalation_conditions:
+    - human_decision_required
+    - content_approval_unclear
+    - requested_action_outside_manifest
+
+  graceful_degradation:
+    allow_read_only_fallback: true
+    continue_monitoring_if_write_blocked: true
+    repeat_failed_write_attempts: false
+    record_blocked_action: true
+    escalate_at_next_human_checkpoint: true
+
+  final_status: "NOT READY" # READY FOR UNATTENDED RUN | READY WITH RESTRICTIONS | NOT READY
